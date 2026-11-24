@@ -16,6 +16,12 @@ jobs:
         with:
           fetch-depth: 2
 
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, xml, ctype, iconv, intl, json, bcmath, fileinfo
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -27,29 +33,37 @@ jobs:
           npm ci --legacy-peer-deps
           npm run build
 
-      # ❌ YA NO instalamos Composer aquí (ahorramos tiempo)
-      # El vendor ya está subido manualmente en el hosting
+      - name: Install Composer dependencies (for publishing Statamic CP assets)
+        run: |
+          composer install --no-interaction --prefer-dist --optimize-autoloader --no-dev
+          php artisan vendor:publish --tag=statamic-cp-assets --force
 
       - name: Restructure for Shared Hosting (No Document Root Change)
         run: |
-          # Mover archivos individuales (evitando vendor/)
+          # Mover archivos individuales de public/ a la raíz
           mv public/.htaccess .
           mv public/index.php .
           mv public/favicon.ico . 2>/dev/null || true
           mv public/robots.txt . 2>/dev/null || true
           
-          # Mover carpetas de assets si existen
+          # Mover carpetas de assets públicos a la raíz
           mv public/build . 2>/dev/null || true
           mv public/assets . 2>/dev/null || true
           mv public/css . 2>/dev/null || true
           mv public/js . 2>/dev/null || true
           mv public/fonts . 2>/dev/null || true
           mv public/images . 2>/dev/null || true
+
+          # IMPORTANTE: Mover los assets del Control Panel de Statamic (public/vendor/statamic -> vendor/statamic)
+          if [ -d "public/vendor/statamic" ]; then
+            mkdir -p vendor/statamic
+            cp -r public/vendor/statamic/* vendor/statamic/
+          fi
           
-          # Actualizar index.php
+          # Actualizar index.php para la raíz
           sed -i "s|__DIR__.'/../|__DIR__.'/|g" index.php
           
-          # Eliminar public/ (ya debería estar vacío o casi vacío)
+          # Eliminar public/
           rm -rf public/
 
       - name: FTP-Deploy-Action
@@ -84,4 +98,5 @@ jobs:
             - .env.example
             - bootstrap/cache/*.php
             - storage/logs/**
-            - vendor/**                    # ✅ NUEVO: Excluimos vendor del deploy
+            - vendor/**
+            + vendor/statamic/**
