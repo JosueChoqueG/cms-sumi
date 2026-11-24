@@ -1,7 +1,7 @@
-title: Page
+title: Página
 tabs:
   main:
-    display: Main
+    display: Contenido
     sections:
       -
         fields:
@@ -9,166 +9,397 @@ tabs:
             handle: title
             field:
               type: text
+              display: 'Título de la Página'
               required: true
               validate:
                 - required
           -
-            handle: content
-            field:
-              type: markdown
-              display: Content
-              localizable: true
-              escape_markup: true
-          -
-            handle: author
-            field:
-              type: users
-              display: Author
-              default: current
-              localizable: true
-              max_items: 1
-          -
-            handle: template
-            field:
-              type: template
-              display: Template
-              localizable: true
-  sidebar:
-    display: Sidebar
-    sections:
-      -
-        fields:
-          -
-            handle: slug
-            field:
-              type: slug
-              localizable: true
-              validate: 'max:200'
-          -
-            handle: parent
-            field:
-              collections:
-                - pages
-              type: entries
-              display: parent
-              listable: false
-  block_types:
-    display: 'Tipo Bloques'
-    sections:
-      -
-        display: 'New Section'
-        fields:
-          -
             handle: block_types
             field:
               type: replicator
-              display: 'Tipo Bloques'
+              display: 'Secciones de la Página'
+              instructions: 'Agregue, ordene o desactive las secciones del sitio web.'
+              collapse: true
               sets:
-                new_set_group:
-                  display: 'New Set Group'
-                  sets:
-                    carrusel:
-                      display: Carrusel
-                      icon: folder-open
-                      fields:
-                        -
-                          handle: template
-                          field:
-                            type: code
-                            display: Template
-                    perfil_sumi:
-                      display: 'Perfil Sumi'
-                      icon: folder-open
-                      fields:
-                        -
-                          handle: imagen_sumi
-                          field:
-                            container: assets
-                            type: assets
-                            display: 'Imagen Sumi'
-                        -
-                          handle: descripcion_perfil
-                          field:
-                            type: textarea
-                            display: 'Descripcion Perfil'
-                        -
-                          handle: template
-                          field:
-                            type: code
-                            display: Template
-                    video_sumi:
-                      display: 'Video Sumi'
-                      icon: folder-open
-                      fields:
-                        -
-                          handle: titulo_video
-                          field:
-                            type: text
-                            display: 'Titulo Video'
-                        -
-                          handle: descripcion_video
-                          field:
-                            type: text
-                            display: 'Descripcion Video'
-                        -
-                          handle: template
-                          field:
-                            type: code
-                            display: Template
-                    expertise_academica:
-                      display: 'Expertise Academica'
-                      icon: folder-open
-                      fields:
-                        -
-                          handle: primer_imagen
-                          field:
-                            container: assets
-                            type: assets
-                            display: 'Primer Imagen'
-                        -
-                          handle: segundo_imagen
-                          field:
-                            container: assets
-                            type: assets
-                            display: 'Segundo Imagen'
-                        -
-                          handle: template
-                          field:
-                            type: code
-                            display: Template
-                    areas_investigacion:
-                      display: 'Areas Investigacion'
-                      icon: folder-open
-                      fields:
-                        -
-                          handle: template
-                          field:
-                            type: code
-                            display: Template
-                    colegas_academicos:
-                      display: 'Colegas Academicos'
-                      icon: folder-open
-                      fields:
-                        -
-                          handle: template
-                          field:
-                            type: code
-                            display: Template
-                    trayectoria_academica:
-                      display: 'Trayectoria Academica'
-                      icon: folder-open
-                      fields:
-                        -
-                          handle: template
-                          field:
-                            type: code
-                            display: Template
-                    publicaciones:
-                      display: Publicaciones
-                      icon: folder-open
-                      fields:
-                        -
-                          handle: template
-                          field:
-                            type: code
-                            display: Template
+                carrusel:
+                  display: 'Carrusel Principal (Slider)'
+                  icon: layout-carousel-horizontal
+                  instructions: 'Muestra las diapositivas de la colección "Slides". Opcionalmente puede seleccionar elementos específicos.'
+                  fields:
+                    -
+                      handle: slides_seleccionados
+                      field:
+                        type: entries
+                        display: 'Selección Personalizada de Diapositivas (Opcional)'
+                        instructions: 'Deje vacío para mostrar todas las diapositivas de la colección automáticamente desde el menú Slides.'
+                        collections:
+                          - slides
+                        max_items: 10
+
+                especialidades:
+                  display: 'Especialidades / Servicios'
+                  icon: layout-grid
+                  instructions: 'Muestra las tarjetas de la colección "Especialidades".'
+                  fields:
+                    -
+                      handle: items_seleccionados
+                      field:
+                        type: entries
+                        display: 'Selección Personalizada (Opcional)'
+                        instructions: 'Deje vacío para mostrar todas las especialidades automáticamente desde el menú Especialidades.'
+                        collections:
+                          - especialidades
+                        max_items: 8
+
+                perfil_sumi:
+                  display: 'Perfil / Biografía Destacada'
+                  icon: user
+                  instructions: 'Datos biográficos, foto de perfil, puntos clave y video.'
+                  fields:
+                    -
+                      handle: subtitulo
+                      field:
+                        type: text
+                        display: Subtítulo
+                        width: 50
+                    -
+                      handle: nombre
+                      field:
+                        type: text
+                        display: 'Nombre Completo'
+                        width: 50
+                    -
+                      handle: palabras_rotativas
+                      field:
+                        type: list
+                        display: 'Palabras Rotativas'
+                        width: 100
+                    -
+                      handle: descripcion
+                      field:
+                        type: textarea
+                        display: Biografía
+                        rows: 4
+                        width: 100
+                    -
+                      handle: puntos_clave
+                      field:
+                        type: list
+                        display: 'Puntos Clave / Destacados'
+                        width: 50
+                    -
+                      handle: boton_texto
+                      field:
+                        type: text
+                        display: 'Texto del Botón'
+                        width: 25
+                    -
+                      handle: boton_enlace
+                      field:
+                        type: text
+                        display: 'Enlace del Botón'
+                        width: 25
+                    -
+                      handle: imagen_perfil
+                      field:
+                        type: assets
+                        container: assets
+                        max_items: 1
+                        display: 'Foto de Perfil'
+                        width: 50
+                    -
+                      handle: video_url
+                      field:
+                        type: text
+                        display: 'URL del Video (YouTube)'
+                        width: 50
+                    -
+                      handle: video_thumbnail
+                      field:
+                        type: assets
+                        container: assets
+                        max_items: 1
+                        display: 'Miniatura del Video'
+                        width: 50
+                    -
+                      handle: habilidades_grafico
+                      field:
+                        type: grid
+                        display: 'Habilidades (Gráfico de Porcentajes)'
+                        mode: stacked
+                        fields:
+                          -
+                            handle: titulo
+                            field:
+                              type: text
+                              display: Especialidad
+                              width: 70
+                          -
+                            handle: porcentaje
+                            field:
+                              type: integer
+                              display: Porcentaje
+                              width: 30
+
+                video_sumi:
+                  display: 'Video Banner / CTA'
+                  icon: video
+                  instructions: 'Banner con video de presentación.'
+                  fields:
+                    -
+                      handle: titulo
+                      field:
+                        type: text
+                        display: Título
+                        width: 100
+                    -
+                      handle: descripcion
+                      field:
+                        type: textarea
+                        display: Descripción
+                        rows: 3
+                        width: 100
+                    -
+                      handle: video_url
+                      field:
+                        type: text
+                        display: 'URL de Video (YouTube)'
+                        width: 50
+                    -
+                      handle: boton_texto
+                      field:
+                        type: text
+                        display: 'Texto del Botón'
+                        width: 50
+
+                expertise_academica:
+                  display: 'Expertise Académica (Barras de Progreso)'
+                  icon: chart-bar
+                  instructions: 'Áreas de dominio académico con barras de porcentaje e imágenes.'
+                  fields:
+                    -
+                      handle: subtitulo
+                      field:
+                        type: text
+                        display: Subtítulo
+                        width: 33
+                    -
+                      handle: titulo_principal
+                      field:
+                        type: text
+                        display: 'Título Principal'
+                        width: 33
+                    -
+                      handle: palabras_rotativas
+                      field:
+                        type: list
+                        display: 'Palabras Rotativas'
+                        width: 34
+                    -
+                      handle: descripcion
+                      field:
+                        type: textarea
+                        display: Descripción
+                        rows: 3
+                        width: 100
+                    -
+                      handle: imagen_1
+                      field:
+                        type: assets
+                        container: assets
+                        max_items: 1
+                        display: 'Imagen 1'
+                        width: 33
+                    -
+                      handle: imagen_2
+                      field:
+                        type: assets
+                        container: assets
+                        max_items: 1
+                        display: 'Imagen 2'
+                        width: 33
+                    -
+                      handle: imagen_texto
+                      field:
+                        type: text
+                        display: 'Texto sobre Imagen'
+                        width: 34
+                    -
+                      handle: barras_progreso
+                      field:
+                        type: grid
+                        display: 'Barras de Progreso'
+                        mode: stacked
+                        fields:
+                          -
+                            handle: titulo
+                            field:
+                              type: text
+                              display: Área
+                              width: 70
+                          -
+                            handle: porcentaje
+                            field:
+                              type: integer
+                              display: 'Porcentaje (0-100)'
+                              width: 30
+
+                areas_investigacion:
+                  display: 'Áreas de Investigación'
+                  icon: book
+                  instructions: 'Muestra las áreas de la colección "Áreas de Investigación".'
+                  fields:
+                    -
+                      handle: subtitulo
+                      field:
+                        type: text
+                        display: Subtítulo
+                        width: 33
+                    -
+                      handle: titulo_principal
+                      field:
+                        type: text
+                        display: 'Título Principal'
+                        width: 33
+                    -
+                      handle: palabras_rotativas
+                      field:
+                        type: list
+                        display: 'Palabras Rotativas'
+                        width: 34
+                    -
+                      handle: descripcion
+                      field:
+                        type: textarea
+                        display: Descripción
+                        rows: 3
+                        width: 100
+                    -
+                      handle: areas_seleccionadas
+                      field:
+                        type: entries
+                        display: 'Selección Personalizada (Opcional)'
+                        instructions: 'Deje vacío para mostrar todas las áreas de la colección Áreas de Investigación.'
+                        collections:
+                          - areas_investigacion
+                        max_items: 8
+
+                colegas_academicos:
+                  display: 'Colegas Académicos'
+                  icon: users
+                  instructions: 'Muestra los colegas y colaboradores de la colección "Colegas".'
+                  fields:
+                    -
+                      handle: subtitulo
+                      field:
+                        type: text
+                        display: Subtítulo
+                        width: 33
+                    -
+                      handle: titulo_principal
+                      field:
+                        type: text
+                        display: 'Título Principal'
+                        width: 33
+                    -
+                      handle: palabras_rotativas
+                      field:
+                        type: list
+                        display: 'Palabras Rotativas'
+                        width: 34
+                    -
+                      handle: descripcion
+                      field:
+                        type: textarea
+                        display: Descripción
+                        rows: 3
+                        width: 100
+                    -
+                      handle: colegas_seleccionados
+                      field:
+                        type: entries
+                        display: 'Selección Personalizada (Opcional)'
+                        instructions: 'Deje vacío para mostrar todos los colegas de la colección Colegas.'
+                        collections:
+                          - colegas
+                        max_items: 8
+
+                trayectoria_academica:
+                  display: 'Trayectoria Académica (Línea de Tiempo)'
+                  icon: history
+                  instructions: 'Línea de tiempo con hitos y obras de la colección "Trayectoria".'
+                  fields:
+                    -
+                      handle: subtitulo
+                      field:
+                        type: text
+                        display: Subtítulo
+                        width: 33
+                    -
+                      handle: titulo_principal
+                      field:
+                        type: text
+                        display: 'Título Principal'
+                        width: 33
+                    -
+                      handle: palabras_rotativas
+                      field:
+                        type: list
+                        display: 'Palabras Rotativas'
+                        width: 34
+                    -
+                      handle: descripcion
+                      field:
+                        type: textarea
+                        display: Descripción
+                        rows: 3
+                        width: 100
+                    -
+                      handle: hitos_seleccionados
+                      field:
+                        type: entries
+                        display: 'Selección Personalizada (Opcional)'
+                        instructions: 'Deje vacío para mostrar todos los hitos de la colección Trayectoria.'
+                        collections:
+                          - trayectoria
+                        max_items: 10
+
+                publicaciones:
+                  display: 'Publicaciones / Libros'
+                  icon: newspaper
+                  instructions: 'Libros y publicaciones de la colección "Publicaciones".'
+                  fields:
+                    -
+                      handle: subtitulo
+                      field:
+                        type: text
+                        display: Subtítulo
+                        width: 33
+                    -
+                      handle: titulo_principal
+                      field:
+                        type: text
+                        display: 'Título Principal'
+                        width: 33
+                    -
+                      handle: palabras_rotativas
+                      field:
+                        type: list
+                        display: 'Palabras Rotativas'
+                        width: 34
+                    -
+                      handle: descripcion
+                      field:
+                        type: textarea
+                        display: Descripción
+                        rows: 3
+                        width: 100
+                    -
+                      handle: publicaciones_seleccionadas
+                      field:
+                        type: entries
+                        display: 'Selección Personalizada (Opcional)'
+                        instructions: 'Deje vacío para mostrar todas las publicaciones de la colección Publicaciones.'
+                        collections:
+                          - publicaciones
+                        max_items: 6

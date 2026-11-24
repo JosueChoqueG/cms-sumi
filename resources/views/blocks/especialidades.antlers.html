@@ -1,0 +1,31 @@
+<section id="dt_service_one" class="dt_service dt_service--nine dt-py-default front-info">
+    <div class="dt-container">
+        <div class="dt-row">
+            <div class="dt-col-lg-12 dt-col-md-12 dt-col-12">
+                <div class="dt_service_carousel owl-carousel owl-theme">
+                    {{ (items_seleccionados or { collection:especialidades }) }}
+                    <div
+                        class="dt_item_inner wow slideInUp animated"
+                        {{ if imagen_fondo }}
+                        {{ imagen_fondo }}
+                        style="background-image: url('{{ url }}')"
+                        {{ /imagen_fondo }}
+                        {{ /if }}
+                        data-wow-delay="{{ delay or '0ms' }}"
+                        data-wow-duration="1500ms"
+                    >
+                        <div class="dt_item_icon"><i class="{{ icono or 'fas fa-brain' }}" aria-hidden="true"></i></div>
+                        <div class="dt_item_holder">
+                            <h5 class="dt_item_title"><a href="{{ enlace or '#dt_about' }}">{{ title }}</a></h5>
+                            <div class="dt_item_content">
+                                {{ descripcion }}
+                            </div>
+                            <h2 class="number">{{ numero }}</h2>
+                        </div>
+                    </div>
+                    {{ /(items_seleccionados or { collection:especialidades }) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

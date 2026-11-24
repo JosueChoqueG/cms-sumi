@@ -1,0 +1,107 @@
+site_title: 'Alfredo Sumi Arapa'
+site_tagline: 'Filósofo y Escritor Peruano'
+meta_description: 'Alfredo Sumi Arapa, profesor de filosofía de la Universidad Nacional Micaela Bastidas de Apurímac. Investigador del acervo cultural del Perú profundo, autor de obras sobre filosofía, cultura andina y política.'
+logo: uploads/alfredo-sumi.png
+favicon: uploads/icon.png
+contact_email: contacto@alfredosumi.com
+social_title: 'Síguenos en:'
+social_links:
+  -
+    plataforma: Facebook
+    icono: 'fab fa-facebook-f'
+    url: 'https://facebook.com'
+  -
+    plataforma: 'Twitter / X'
+    icono: 'fab fa-twitter'
+    url: 'https://twitter.com'
+  -
+    plataforma: LinkedIn
+    icono: 'fab fa-linkedin-in'
+    url: 'https://linkedin.com'
+  -
+    plataforma: TikTok
+    icono: 'fab fa-tiktok'
+    url: 'https://tiktok.com'
+  -
+    plataforma: Instagram
+    icono: 'fab fa-instagram'
+    url: 'https://instagram.com'
+  -
+    plataforma: YouTube
+    icono: 'fab fa-youtube'
+    url: 'https://youtube.com'
+main_nav:
+  -
+    titulo: Inicio
+    url: '#dt_slider'
+  -
+    titulo: Perfil
+    url: '#dt_about'
+  -
+    titulo: Especialidades
+    url: '#dt_service_one'
+  -
+    titulo: Trayectoria
+    url: '#dt_history'
+  -
+    titulo: Publicaciones
+    url: '#dt_posts'
+  -
+    titulo: Contacto
+    url: '#mc4wp-form-1'
+newsletter_subtitle: 'PENSAMIENTO FILOSÓFICO ANDINO'
+newsletter_title: 'Suscríbete a Mis <br />Publicaciones y Noticias'
+newsletter_text: 'Recibe notificaciones sobre nuevas publicaciones, investigaciones filosóficas y eventos académicos del Prof. Alfredo Sumi Arapa.'
+newsletter_button_text: Suscribirse
+footer_bio_title: 'Alfredo Sumi Arapa'
+footer_bio_role: 'Filósofo y Escritor Peruano'
+footer_bio_description: 'Profesor de Filosofía en la UNAMBA, investigador del acervo cultural del Perú profundo y autor de múltiples obras filosóficas.'
+footer_bio_button_text: 'Ver Perfil'
+footer_bio_button_url: '#dt_about'
+footer_links_title: 'Enlaces Rápidos'
+footer_links:
+  -
+    titulo: Inicio
+    url: '#dt_slider'
+  -
+    titulo: 'Perfil Académico'
+    url: '#dt_about'
+  -
+    titulo: Publicaciones
+    url: '#dt_posts'
+  -
+    titulo: Libros
+    url: '#dt_history'
+  -
+    titulo: Proyectos
+    url: '#dt_features_area'
+  -
+    titulo: Contacto
+    url: '#mc4wp-form-1'
+footer_academic_title: 'Formación Académica'
+footer_academic_items:
+  -
+    institucion: UNAMBA
+    detalle: 'Docente de Filosofía'
+  -
+    institucion: 'UNSA Arequipa'
+    detalle: 'Estudios Superiores'
+  -
+    institucion: 'Apurímac, Perú'
+    detalle: 'Sede de Investigación'
+footer_contact_button_text: Contactar
+footer_contact_button_url: '#mc4wp-form-1'
+copyright_text: 'Copyright &copy; {year} Alfredo Sumi Arapa | Filósofo y Escritor Peruano'
+footer_bottom_links:
+  -
+    titulo: Perfil
+    url: '#dt_about'
+  -
+    titulo: Blog
+    url: '#dt_posts'
+  -
+    titulo: Publicaciones
+    url: '#dt_history'
+  -
+    titulo: Inicio
+    url: '#dt_slider'

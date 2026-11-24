@@ -70,7 +70,7 @@ return [
     */
 
     'lock' => [
-        'enabled' => true,
+        'enabled' => env('STATAMIC_STACHE_LOCK', false),
         'timeout' => 30,
     ],
 

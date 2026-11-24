@@ -5,9 +5,10 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
         <link rel="profile" href="https://gmpg.org/xfn/11">
-        <title>Alfredo Sumi Arapa</title>
-        <meta name="description" content="Alfredo Sumi Arapa, profesor de filosofía de la Universidad Nacional Micaela Bastidas de Apurímac. Investigador del acervo cultural del Perú profundo, autor de obras sobre filosofía, cultura andina y política." />
+        <title>{{ general:site_title or title }} | {{ general:site_tagline }}</title>
+        <meta name="description" content="{{ general:meta_description }}" />
         <meta name='robots' content='max-image-preview:large' />
+        
         <!-- Estilos de la Plantilla -->
         <link rel='stylesheet' id='owl-carousel-min-css' href='/css/owl.carousel.min.css' type='text/css' media='all' />
         <link rel='stylesheet' id='all-css-css' href='/css/all.css' type='text/css' media='all' />
@@ -21,32 +22,25 @@
         <script type="text/javascript" src="/js/jquery.min.js" id="jquery-core-js"></script>
         <script type="text/javascript" src="/js/jquery-migrate.min.js" id="jquery-migrate-js"></script>
         <script type="text/javascript" src="/js/owl.carousel.js" id="owl-carousel-js"></script>
-        <script type="text/javascript" src="resources/js/appear.js" id="appear-js"></script>
-        <link rel="canonical" href="index.html" />
-        <link rel='shortlink' href='index.html' />
-        <!-- Utility styles moved to css/custom_styles.css -->
-        <link rel="icon" href="assets/uploads/icon.png" sizes="32x32" />
-        <link rel="icon" href="assets/uploads/icon.png" sizes="192x192" />
-        <link rel="apple-touch-icon" href="assets/uploads/icon.png" />
-        <meta name="msapplication-TileImage" content="./assets/uploads/icon.png" />
+        <script type="text/javascript" src="/js/appear.js" id="appear-js"></script>
+        
+        {{ if general:favicon }}
+        {{ general:favicon }}
+        <link rel="icon" href="{{ url }}" sizes="32x32" />
+        <link rel="icon" href="{{ url }}" sizes="192x192" />
+        <link rel="apple-touch-icon" href="{{ url }}" />
+        <meta name="msapplication-TileImage" content="{{ url }}" />
+        {{ /general:favicon }}
+        {{ else }}
+        <link rel="icon" href="/assets/uploads/icon.png" sizes="32x32" />
+        <link rel="icon" href="/assets/uploads/icon.png" sizes="192x192" />
+        <link rel="apple-touch-icon" href="/assets/uploads/icon.png" />
+        <meta name="msapplication-TileImage" content="/assets/uploads/icon.png" />
+        {{ /if }}
         <link rel='stylesheet' id='atua-front-switcher-css' href='/css/switcher.css' type='text/css' media='all' />
     </head>
     <body class="home wp-singular page-template page-template-page-templates page-template-frontpage page-template-page-templatesfrontpage-php page page-id-354 wp-custom-logo wp-theme-atua-pro theme-atua-pro woocommerce-no-js background-wide siteheading--one front__switcher-enable btn--effect-four menu__active-five">
         <div id="page" class="site">
-            <!-- Preloader -->
-            <!--div id="dt_preloader" class="dt_preloader">
-                <div class="dt_preloader-inner">
-                    <button type="button" class="dt_preloader-close site--close"></button>
-                    <div id="dt_preloader-handle" class="dt_preloader-handle">
-                        <div class="dt_preloader-animation">
-                            <div class="dt_preloader-spinner"></div>
-                            <div class="dt_preloader-text">
-                                <span class="splitted" data-char=S>S</span><span class="splitted" data-char=U>U</span><span class="splitted" data-char=M>M</span><span class="splitted" data-char=I>I</span>					
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div -->
             <!-- Header -->
             <header id="dt_header" class="dt_header header--eight">
                 <div class="dt_header-inner">
@@ -58,11 +52,12 @@
                                         <div class="widget--left dt-text-lg-left">
                                             <aside class="widget widget_social">
                                                 <ul>
-                                                    <li><span class="ttl">Síguenos en:</span></li>
-                                                    <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
-                                                    <li><a href="#"><i class="fab fa-twitter"></i></a></li>
-                                                    <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
-                                                    <li><a href="#"><i class="fab fa-tiktok"></i></a></li>
+                                                    {{ if general:social_title }}
+                                                    <li><span class="ttl">{{ general:social_title }}</span></li>
+                                                    {{ /if }}
+                                                    {{ general:social_links }}
+                                                    <li><a href="{{ url }}" target="_blank" rel="noopener"><i class="{{ icono }}"></i></a></li>
+                                                    {{ /general:social_links }}
                                                 </ul>
                                             </aside>
                                         </div>
@@ -73,7 +68,7 @@
                                                 <div class="contact__list">
                                                     <i class="fas fa-envelope" aria-hidden="true"></i>
                                                     <div class="contact__body">
-                                                        <h6 class="title"><span class="ttl">Correo:</span> <a href="mailto:contacto@alfredosumi.com"><span class="__cf_email__">contacto@alfredosumi.com</span></a></h6>
+                                                        <h6 class="title"><span class="ttl">Correo:</span> <a href="mailto:{{ general:contact_email }}"><span class="__cf_email__">{{ general:contact_email }}</span></a></h6>
                                                     </div>
                                                 </div>
                                             </aside>
@@ -93,8 +88,14 @@
                                                 <div class="site--logo">
                                                     <div class="site--logoinner">
                                                         <a href="/" class="custom-logo-link" rel="home" aria-current="page">
-                                                        <img width="635" height="165" src="assets/uploads/alfredo-sumi.png" class="custom-logo" alt="Alfredo Sumi Arapa" decoding="async" fetchpriority="high" />
-                                                        </a>												
+                                                            {{ if general:logo }}
+                                                            {{ general:logo }}
+                                                            <img width="635" height="165" src="{{ url }}" class="custom-logo" alt="{{ general:site_title or 'Alfredo Sumi Arapa' }}" decoding="async" fetchpriority="high" />
+                                                            {{ /general:logo }}
+                                                            {{ else }}
+                                                            <img width="635" height="165" src="/assets/uploads/alfredo-sumi.png" class="custom-logo" alt="{{ general:site_title or 'Alfredo Sumi Arapa' }}" decoding="async" fetchpriority="high" />
+                                                            {{ /if }}
+                                                        </a>
                                                     </div>
                                                 </div>
                                             </div>
@@ -102,12 +103,9 @@
                                                 <div class="dt_navbar-menu">
                                                     <nav class="dt_navbar-nav">
                                                         <ul id="menu-primary-menu" class="dt_navbar-mainmenu">
-                                                            <li class="menu-item"><a title="Inicio" href="#dt_slider" class="nav-link">Inicio</a></li>
-                                                            <li class="menu-item"><a title="Perfil" href="#dt_about" class="nav-link">Perfil</a></li>
-                                                            <li class="menu-item"><a title="Especialidades" href="#dt_service_one" class="nav-link">Especialidades</a></li>
-                                                            <li class="menu-item"><a title="Trayectoria" href="#dt_history" class="nav-link">Trayectoria</a></li>
-                                                            <li class="menu-item"><a title="Publicaciones" href="#dt_posts" class="nav-link">Publicaciones</a></li>
-                                                            <li class="menu-item"><a title="Contacto" href="#mc4wp-form-1" class="nav-link">Contacto</a></li>
+                                                            {{ general:main_nav }}
+                                                            <li class="menu-item"><a title="{{ titulo }}" href="{{ url }}" class="nav-link">{{ titulo }}</a></li>
+                                                            {{ /general:main_nav }}
                                                         </ul>
                                                     </nav>
                                                 </div>
@@ -120,70 +118,79 @@
                     </div>
                 </div>
             </header>
+
             <div id="content" class="site-content">
-            {{ template_content }}
+                {{ template_content }}
             </div>
+
+            <!-- Footer -->
             <footer id="dt_footer" class="dt_footer dt_footer--one clearfix">
-            <svg
-                class="svg--shape"
-                xmlns="http://www.w3.org/2000/svg"
-                preserveAspectRatio="none"
-                viewBox="0 0 1440 150"
-                fill="#fff"
-            >
-                <path
-                    d="M 0 26.1978 C 275.76 83.8152 430.707 65.0509 716.279 25.6386 C 930.422 -3.86123 1210.32 -3.98357 1439 9.18045 C 2072.34 45.9691 2201.93 62.4429 2560 26.198 V 172.199 L 0 172.199 V 26.1978 Z"
+                <svg
+                    class="svg--shape"
+                    xmlns="http://www.w3.org/2000/svg"
+                    preserveAspectRatio="none"
+                    viewBox="0 0 1440 150"
+                    fill="#fff"
                 >
-                    <animate
-                        repeatCount="indefinite"
-                        fill="freeze"
-                        attributeName="d"
-                        dur="10s"
-                        values="M0 25.9086C277 84.5821 433 65.736 720 25.9086C934.818 -3.9019 1214.06 -5.23669 1442 8.06597C2079 45.2421 2208 63.5007 2560 25.9088V171.91L0 171.91V25.9086Z; M0 86.3149C316 86.315 444 159.155 884 51.1554C1324 -56.8446 1320.29 34.1214 1538 70.4063C1814 116.407 2156 188.408 2560 86.315V232.317L0 232.316V86.3149Z; M0 53.6584C158 11.0001 213 0 363 0C513 0 855.555 115.001 1154 115.001C1440 115.001 1626 -38.0004 2560 53.6585V199.66L0 199.66V53.6584Z; M0 25.9086C277 84.5821 433 65.736 720 25.9086C934.818 -3.9019 1214.06 -5.23669 1442 8.06597C2079 45.2421 2208 63.5007 2560 25.9088V171.91L0 171.91V25.9086Z"
-                    ></animate>
-                </path>
-            </svg>
-            <div class="pattern-layer">
-                <div class="pattern-1 footer-shape"></div>
-                <div class="pattern-2" style="background-image: url(images/shape_15.svg)"></div>
-            </div>
-            <div class="dt_footer_top">
-                <div class="dt-container">
-                    <div class="dt-row">
-                        <div class="dt-col-lg-12 dt-col-md-12 dt-col-12">
-                            <div class="dt_footer_inner footer-tp-1">
-                                <div class="dt-row dt-g-2">
-                                    <div class="dt-col-lg-6 dt-col-md-12 dt-col-sm-12">
-                                        <div class="dt_siteheading dt-text-lg-left dt-text-left">
-                                            <span class="subtitle no-animation">PENSAMIENTO FILOSÓFICO ANDINO</span>
-                                            <h3 class="title">Suscríbete a Mis <br />Publicaciones y Noticias</h3>
+                    <path
+                        d="M 0 26.1978 C 275.76 83.8152 430.707 65.0509 716.279 25.6386 C 930.422 -3.86123 1210.32 -3.98357 1439 9.18045 C 2072.34 45.9691 2201.93 62.4429 2560 26.198 V 172.199 L 0 172.199 V 26.1978 Z"
+                    >
+                        <animate
+                            repeatCount="indefinite"
+                            fill="freeze"
+                            attributeName="d"
+                            dur="10s"
+                            values="M0 25.9086C277 84.5821 433 65.736 720 25.9086C934.818 -3.9019 1214.06 -5.23669 1442 8.06597C2079 45.2421 2208 63.5007 2560 25.9088V171.91L0 171.91V25.9086Z; M0 86.3149C316 86.315 444 159.155 884 51.1554C1324 -56.8446 1320.29 34.1214 1538 70.4063C1814 116.407 2156 188.408 2560 86.315V232.317L0 232.316V86.3149Z; M0 53.6584C158 11.0001 213 0 363 0C513 0 855.555 115.001 1154 115.001C1440 115.001 1626 -38.0004 2560 53.6585V199.66L0 199.66V53.6584Z; M0 25.9086C277 84.5821 433 65.736 720 25.9086C934.818 -3.9019 1214.06 -5.23669 1442 8.06597C2079 45.2421 2208 63.5007 2560 25.9088V171.91L0 171.91V25.9086Z"
+                        ></animate>
+                    </path>
+                </svg>
+                <div class="pattern-layer">
+                    <div class="pattern-1 footer-shape"></div>
+                    <div class="pattern-2" style="background-image: url(/images/shape_15.svg)"></div>
+                </div>
+                <div class="dt_footer_top">
+                    <div class="dt-container">
+                        <div class="dt-row">
+                            <div class="dt-col-lg-12 dt-col-md-12 dt-col-12">
+                                <div class="dt_footer_inner footer-tp-1">
+                                    <div class="dt-row dt-g-2">
+                                        <div class="dt-col-lg-6 dt-col-md-12 dt-col-sm-12">
+                                            <div class="dt_siteheading dt-text-lg-left dt-text-left">
+                                                {{ if general:newsletter_subtitle }}
+                                                <span class="subtitle no-animation">{{ general:newsletter_subtitle }}</span>
+                                                {{ /if }}
+                                                {{ if general:newsletter_title }}
+                                                <h3 class="title">{{ general:newsletter_title }}</h3>
+                                                {{ /if }}
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="dt-col-lg-6 dt-col-md-12 dt-col-sm-12">
-                                        <div class="subscribe-form dt-text-lg-left dt-text-left">
-                                            <p class="text">
-                                                Recibe notificaciones sobre nuevas publicaciones, investigaciones filosóficas y
-                                                eventos académicos del Prof. Alfredo Sumi Arapa.
-                                            </p>
-                                            <form id="mc4wp-form-1" class="mc4wp-form" method="post">
-                                                <div class="mc4wp-form-fields">
-                                                    <div class="email-form-six">
-                                                        <div class="form-group">
-                                                            <input
-                                                                type="email"
-                                                                name="email"
-                                                                placeholder="Tu correo electrónico"
-                                                                required=""
-                                                            />
-                                                            <button type="submit" class="dt-btn dt-btn-primary">
-                                                                <span class="dt-btn-text" data-text="Suscribirse"
-                                                                    >Suscribirse</span
-                                                                >
-                                                            </button>
+                                        <div class="dt-col-lg-6 dt-col-md-12 dt-col-sm-12">
+                                            <div class="subscribe-form dt-text-lg-left dt-text-left">
+                                                {{ if general:newsletter_text }}
+                                                <p class="text">
+                                                    {{ general:newsletter_text }}
+                                                </p>
+                                                {{ /if }}
+                                                <form id="mc4wp-form-1" class="mc4wp-form" method="post">
+                                                    <div class="mc4wp-form-fields">
+                                                        <div class="email-form-six">
+                                                            <div class="form-group">
+                                                                <input
+                                                                    type="email"
+                                                                    name="email"
+                                                                    placeholder="Tu correo electrónico"
+                                                                    required=""
+                                                                />
+                                                                <button type="submit" class="dt-btn dt-btn-primary">
+                                                                    <span class="dt-btn-text" data-text="{{ general:newsletter_button_text or 'Suscribirse' }}"
+                                                                        >{{ general:newsletter_button_text or 'Suscribirse' }}</span
+                                                                    >
+                                                                </button>
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
-                                            </form>
+                                                </form>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -191,196 +198,161 @@
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="dt_footer_middle">
-                <div class="dt-container">
-                    <div class="dt-row dt-g-lg-4 dt-g-5">
-                        <div
-                            class="dt-col-lg-3 dt-col-sm-6 dt-col-12 wow fadeInUp animated"
-                            data-wow-delay="00ms"
-                            data-wow-duration="1500ms"
-                        >
-                            <aside class="widget widget_block">
-                                <h5 class="widget-title">Alfredo Sumi Arapa</h5>
-                                <div class="wp-widget-group__inner-blocks">
-                                    <h3><span class="font-normal">Filósofo y</span> Escritor Peruano</h3>
-                                    <p class="dt-mt-3">
-                                        Profesor de Filosofía en la UNAMBA, investigador del acervo cultural del Perú profundo y
-                                        autor de múltiples obras filosóficas.
-                                    </p>
-                                    <a href="#dt_about" class="dt-btn dt-btn-primary dt-mt-2"
-                                        ><span class="dt-btn-text" data-text="Ver Perfil">Ver Perfil</span></a
-                                    >
-                                </div>
-                                <aside class="widget widget_social dt-mt-4">
-                                    <ul>
+                <div class="dt_footer_middle">
+                    <div class="dt-container">
+                        <div class="dt-row dt-g-lg-4 dt-g-5">
+                            <div
+                                class="dt-col-lg-3 dt-col-sm-6 dt-col-12 wow fadeInUp animated"
+                                data-wow-delay="00ms"
+                                data-wow-duration="1500ms"
+                            >
+                                <aside class="widget widget_block">
+                                    <h5 class="widget-title">{{ general:footer_bio_title }}</h5>
+                                    <div class="wp-widget-group__inner-blocks">
+                                        <h3>{{ general:footer_bio_role }}</h3>
+                                        <p class="dt-mt-3">
+                                            {{ general:footer_bio_description }}
+                                        </p>
+                                        {{ if general:footer_bio_button_text }}
+                                        <a href="{{ general:footer_bio_button_url or '#dt_about' }}" class="dt-btn dt-btn-primary dt-mt-2"
+                                            ><span class="dt-btn-text" data-text="{{ general:footer_bio_button_text }}">{{ general:footer_bio_button_text }}</span></a
+                                        >
+                                        {{ /if }}
+                                    </div>
+                                    <aside class="widget widget_social dt-mt-4">
+                                        <ul>
+                                            {{ general:social_links }}
+                                            <li>
+                                                <a href="{{ url }}" target="_blank" rel="noopener"><i class="{{ icono }}"></i></a>
+                                            </li>
+                                            {{ /general:social_links }}
+                                        </ul>
+                                    </aside>
+                                </aside>
+                            </div>
+                            <div
+                                class="dt-col-lg-3 dt-col-sm-6 dt-col-12 wow fadeInUp animated"
+                                data-wow-delay="100ms"
+                                data-wow-duration="1500ms"
+                            >
+                                <aside class="widget widget_nav_menu">
+                                    <h5 class="widget-title">{{ general:footer_links_title or 'Enlaces Rápidos' }}</h5>
+                                    <div class="menu-services-container">
+                                        <ul id="menu-services-menu" class="menu">
+                                            {{ general:footer_links }}
+                                            <li class="menu-item"><a href="{{ url }}">{{ titulo }}</a></li>
+                                            {{ /general:footer_links }}
+                                        </ul>
+                                    </div>
+                                </aside>
+                            </div>
+                            <div
+                                class="dt-col-lg-3 dt-col-sm-6 dt-col-12 wow fadeInUp animated"
+                                data-wow-delay="200ms"
+                                data-wow-duration="1500ms"
+                            >
+                                <aside class="widget widget_block">
+                                    <h5 class="widget-title">{{ general:footer_academic_title or 'Formación Académica' }}</h5>
+                                    <div class="dt_business_hour">
+                                        {{ general:footer_academic_items }}
+                                        <div class="dt_business_schedule no">
+                                            <span class="dt_business_day">{{ institucion }}</span>
+                                            <span class="dt_business_time">{{ detalle }}</span>
+                                        </div>
+                                        {{ /general:footer_academic_items }}
+                                        {{ if general:footer_contact_button_text }}
+                                        <div class="dt_business_btn dt-mt-4">
+                                            <a href="{{ general:footer_contact_button_url or '#mc4wp-form-1' }}" class="dt-btn dt-btn-primary"
+                                                ><span class="dt-btn-text" data-text="{{ general:footer_contact_button_text }}">{{ general:footer_contact_button_text }}</span></a
+                                            >
+                                        </div>
+                                        {{ /if }}
+                                    </div>
+                                </aside>
+                            </div>
+                            <div
+                                class="dt-col-lg-3 dt-col-sm-6 dt-col-12 wow fadeInUp animated"
+                                data-wow-delay="300ms"
+                                data-wow-duration="1500ms"
+                            >
+                                <aside class="widget widget_block">
+                                    <h5 class="widget-title">Publicaciones Recientes</h5>
+                                    <ul class="wp-block-latest-posts__list has-dates wp-block-latest-posts">
+                                        {{ collection:publicaciones limit="3" }}
                                         <li>
-                                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                            <a class="wp-block-latest-posts__post-title" href="{{ enlace or '#dt_posts' }}"
+                                                >{{ title }}</a
+                                            >
+                                            <time class="wp-block-latest-posts__post-date"
+                                                >{{ fecha_o_etiqueta or 'Publicación reciente' }}</time
+                                            >
                                         </li>
-                                        <li>
-                                            <a href="#"><i class="fab fa-instagram"></i></a>
-                                        </li>
-                                        <li>
-                                            <a href="#"><i class="fab fa-twitter"></i></a>
-                                        </li>
-                                        <li>
-                                            <a href="#"><i class="fab fa-linkedin"></i></a>
-                                        </li>
-                                        <li>
-                                            <a href="#"><i class="fab fa-youtube"></i></a>
-                                        </li>
+                                        {{ /collection:publicaciones }}
                                     </ul>
                                 </aside>
-                            </aside>
-                        </div>
-                        <div
-                            class="dt-col-lg-3 dt-col-sm-6 dt-col-12 wow fadeInUp animated"
-                            data-wow-delay="100ms"
-                            data-wow-duration="1500ms"
-                        >
-                            <aside class="widget widget_nav_menu">
-                                <h5 class="widget-title">Enlaces Rápidos</h5>
-                                <div class="menu-services-container">
-                                    <ul id="menu-services-menu" class="menu">
-                                        <li class="menu-item"><a href="#dt_slider">Inicio</a></li>
-                                        <li class="menu-item"><a href="#dt_about">Perfil Académico</a></li>
-                                        <li class="menu-item"><a href="#dt_posts">Publicaciones</a></li>
-                                        <li class="menu-item"><a href="#dt_history">Libros</a></li>
-                                        <li class="menu-item"><a href="#dt_features_area">Proyectos</a></li>
-                                        <li class="menu-item"><a href="#mc4wp-form-1">Contacto</a></li>
-                                    </ul>
-                                </div>
-                            </aside>
-                        </div>
-                        <div
-                            class="dt-col-lg-3 dt-col-sm-6 dt-col-12 wow fadeInUp animated"
-                            data-wow-delay="200ms"
-                            data-wow-duration="1500ms"
-                        >
-                            <aside class="widget widget_block">
-                                <h5 class="widget-title">Publicaciones Recientes</h5>
-                                <ul class="wp-block-latest-posts__list has-dates wp-block-latest-posts">
-                                    <li>
-                                        <a class="wp-block-latest-posts__post-title" href="#dt_posts"
-                                            >Alturas de los Sikuris de Saman</a
-                                        >
-                                        <time datetime="2026-01-01T00:00:00+00:00" class="wp-block-latest-posts__post-date"
-                                            >Publicación reciente</time
-                                        >
-                                    </li>
-                                    <li>
-                                        <a class="wp-block-latest-posts__post-title" href="#dt_posts"
-                                            >El Liderazgo de Micaela Bastidas Puyucahua</a
-                                        >
-                                        <time datetime="2025-06-01T00:00:00+00:00" class="wp-block-latest-posts__post-date"
-                                            >Publicación reciente</time
-                                        >
-                                    </li>
-                                    <li>
-                                        <a class="wp-block-latest-posts__post-title" href="#dt_posts"
-                                            >Urcotambo: Origen Milenario de Tamburco</a
-                                        >
-                                        <time datetime="2024-12-01T00:00:00+00:00" class="wp-block-latest-posts__post-date"
-                                            >Publicación reciente</time
-                                        >
-                                    </li>
-                                </ul>
-                            </aside>
-                        </div>
-                        <div
-                            class="dt-col-lg-3 dt-col-sm-6 dt-col-12 wow fadeInUp animated"
-                            data-wow-delay="300ms"
-                            data-wow-duration="1500ms"
-                        >
-                            <aside class="widget widget_block">
-                                <h5 class="widget-title">Formación Académica</h5>
-                                <div class="dt_business_hour">
-                                    <div class="dt_business_schedule no">
-                                        <span class="dt_business_day">UNAMBA</span>
-                                        <span class="dt_business_time">Docente de Filosofía</span>
-                                    </div>
-                                    <div class="dt_business_schedule no">
-                                        <span class="dt_business_day">UNSA Arequipa</span>
-                                        <span class="dt_business_time">Estudios Superiores</span>
-                                    </div>
-                                    <div class="dt_business_schedule">
-                                        <span class="dt_business_day">Apurímac, Perú</span>
-                                        <span class="dt_business_time">Sede de Investigación</span>
-                                    </div>
-                                    <div class="dt_business_btn dt-mt-4">
-                                        <a href="#mc4wp-form-1" class="dt-btn dt-btn-primary"
-                                            ><span class="dt-btn-text" data-text="Contactar">Contactar</span></a
-                                        >
-                                    </div>
-                                </div>
-                            </aside>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="dt_footer_copyright">
-                <div class="dt-container">
-                    <div class="dt-row dt-g-4 dt-mt-0">
-                        <div class="dt-col-md-6 dt-col-sm-6 dt-text-sm-left dt-text-center">
-                            <div class="dt_footer_copyright-text">
-                                Copyright &copy; 2026 Alfredo Sumi Arapa | Filósofo y Escritor Peruano
+                <div class="dt_footer_copyright">
+                    <div class="dt-container">
+                        <div class="dt-row dt-g-4 dt-mt-0">
+                            <div class="dt-col-md-6 dt-col-sm-6 dt-text-sm-left dt-text-center">
+                                <div class="dt_footer_copyright-text">
+                                    {{ (general:copyright_text or 'Copyright &copy; 2026 Alfredo Sumi Arapa | Filósofo y Escritor Peruano') }}
+                                </div>
                             </div>
-                        </div>
-                        <div class="dt-col-md-6 dt-col-sm-6 dt-text-sm-right dt-text-center">
-                            <div class="widget widget_nav_menu">
-                                <div class="menu-copyright-menu-container">
-                                    <ul id="menu-footer-menu" class="menu">
-                                        <li class="menu-item">
-                                            <a title="Perfil" href="#dt_about" class="nav-link">Perfil</a>
-                                        </li>
-                                        <li class="menu-item"><a title="Blog" href="#dt_posts" class="nav-link">Blog</a></li>
-                                        <li class="menu-item">
-                                            <a title="Publicaciones" href="#dt_history" class="nav-link">Publicaciones</a>
-                                        </li>
-                                        <li class="menu-item">
-                                            <a title="Inicio" href="#dt_slider" class="nav-link">Inicio</a>
-                                        </li>
-                                    </ul>
+                            <div class="dt-col-md-6 dt-col-sm-6 dt-text-sm-right dt-text-center">
+                                <div class="widget widget_nav_menu">
+                                    <div class="menu-copyright-menu-container">
+                                        <ul id="menu-footer-menu" class="menu">
+                                            {{ general:footer_bottom_links }}
+                                            <li class="menu-item">
+                                                <a title="{{ titulo }}" href="{{ url }}" class="nav-link">{{ titulo }}</a>
+                                            </li>
+                                            {{ /general:footer_bottom_links }}
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </footer>
-        <!-- Botón Subir -->
-        <button type="button" id="dt_uptop" class="dt_uptop">
-            <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
-                <path
-                    d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"
-                    style="
-                        transition: stroke-dashoffset 10ms linear 0s;
-                        stroke-dasharray: 307.919, 307.919;
-                        stroke-dashoffset: -0.0171453;
-                    "
-                ></path>
-            </svg>
-        </button>
+            </footer>
+
+            <!-- Botón Subir -->
+            <button type="button" id="dt_uptop" class="dt_uptop">
+                <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                    <path
+                        d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"
+                        style="
+                            transition: stroke-dashoffset 10ms linear 0s;
+                            stroke-dasharray: 307.919, 307.919;
+                            stroke-dashoffset: -0.0171453;
+                        "
+                    ></path>
+                </svg>
+            </button>
 
             <!-- Scripts de la Plantilla -->
-            <script type="text/javascript" src="js/imagesloaded.min.js" id="imagesloaded-js"></script>
-            <script type="text/javascript" src="js/masonry.min.js" id="masonry-js"></script>
-            <script type="text/javascript" src="js/wow.min.js" id="wow-min-js"></script>
-            <script type="text/javascript" src="js/countdown.js" id="jquery-countdowns-js"></script>
-            <script type="text/javascript" src="js/jquery.countTo.js" id="jquery-countTo-js"></script>
-            <script type="text/javascript" src="js/circle-progress.js" id="circle-progress-js"></script>
-            <script type="text/javascript" src="js/isotope.pkgd.min.js" id="isotope-js"></script>
-            <script type="text/javascript" src="js/jquery.fancybox.js" id="fancybox-js"></script>
-            <script type="text/javascript" src="js/jquery.paroller.min.js" id="paroller-js"></script>
-            <script type="text/javascript" src="js/parallax.min.js" id="parallax-js"></script>
-            <script type="text/javascript" src="js/parallax-scroll.js" id="parallax-scroll-js"></script>
-            <script type="text/javascript" src="js/theme.min.js" id="atua-theme-js"></script>
-            <script type="text/javascript" src="js/custom.js" id="atua-custom-js-js"></script>
-            <script type="text/javascript" src="js/custom_scripts.js"></script>
-            <script type="text/javascript" src="js/slider.js" id="atua-slider-js"></script>
-            <script type="text/javascript" src="js/information.js" id="atua-information-js"></script>
-            <script type="text/javascript" src="js/testimonial.js" id="atua-testimonial-js"></script>
-            <script type="text/javascript" src="js/sponsor.js" id="atua-sponsor-js"></script>
+            <script type="text/javascript" src="/js/imagesloaded.min.js" id="imagesloaded-js"></script>
+            <script type="text/javascript" src="/js/masonry.min.js" id="masonry-js"></script>
+            <script type="text/javascript" src="/js/wow.min.js" id="wow-min-js"></script>
+            <script type="text/javascript" src="/js/countdown.js" id="jquery-countdowns-js"></script>
+            <script type="text/javascript" src="/js/jquery.countTo.js" id="jquery-countTo-js"></script>
+            <script type="text/javascript" src="/js/circle-progress.js" id="circle-progress-js"></script>
+            <script type="text/javascript" src="/js/isotope.pkgd.min.js" id="isotope-js"></script>
+            <script type="text/javascript" src="/js/jquery.fancybox.js" id="fancybox-js"></script>
+            <script type="text/javascript" src="/js/jquery.paroller.min.js" id="paroller-js"></script>
+            <script type="text/javascript" src="/js/parallax.min.js" id="parallax-js"></script>
+            <script type="text/javascript" src="/js/parallax-scroll.js" id="parallax-scroll-js"></script>
+            <script type="text/javascript" src="/js/theme.min.js" id="atua-theme-js"></script>
+            <script type="text/javascript" src="/js/custom.js" id="atua-custom-js-js"></script>
+            <script type="text/javascript" src="/js/custom_scripts.js"></script>
+            <script type="text/javascript" src="/js/slider.js" id="atua-slider-js"></script>
+            <script type="text/javascript" src="/js/information.js" id="atua-information-js"></script>
+            <script type="text/javascript" src="/js/testimonial.js" id="atua-testimonial-js"></script>
+            <script type="text/javascript" src="/js/sponsor.js" id="atua-sponsor-js"></script>
         </div>
     </body>
 </html>

@@ -1,0 +1,45 @@
+title: Investigador
+tabs:
+  main:
+    display: Contenido
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: 'Nombre de la Persona o Institución'
+              required: true
+              validate:
+                - required
+              width: 50
+          -
+            handle: cargo
+            field:
+              type: text
+              display: 'Cargo / Rol'
+              placeholder: 'Filósofo / UNAMBA'
+              width: 50
+          -
+            handle: imagen
+            field:
+              type: assets
+              container: assets
+              max_items: 1
+              display: 'Fotografía o Logo'
+              width: 50
+          -
+            handle: enlace
+            field:
+              type: text
+              display: 'Enlace'
+              default: 'javascript:void(0);'
+              width: 30
+          -
+            handle: delay
+            field:
+              type: text
+              display: 'Retraso Animación'
+              placeholder: '0ms'
+              width: 20

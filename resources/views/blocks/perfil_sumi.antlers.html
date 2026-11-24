@@ -1,0 +1,129 @@
+<section id="dt_about" class="dt_about dt_about--one front-about">
+    <div class="pattern-layer parallax-scene parallax-scene-2">
+        <div data-depth="0.40" class="pattern-1"></div>
+        <div data-depth="0.50" class="pattern-2" style="background-image: url(/images/shape_1.svg)"></div>
+    </div>
+    <div class="dt-container">
+        <div class="dt-container-inner dt-py-default">
+            <div class="section-line">
+                <div class="line line-1"></div>
+                <div class="line line-2"></div>
+                <div class="line line-3"></div>
+            </div>
+            <div class="dt-row dt-g-5">
+                <div class="dt-col-lg-6 dt-col-md-12 dt-col-sm-12 dt_image_column">
+                    <div class="dt_image_block dt_image_block--one">
+                        {{ if habilidades_grafico }}
+                        <div class="skills-box dt-mt-sm-0 dt-mb-5">
+                            <div class="dt-row dt-g-4">
+                                {{ habilidades_grafico }}
+                                <div class="dt-col-lg-6 dt-col-md-6 dt-col-sm-12 dt_progress_block">
+                                    <div class="dt_progress_box">
+                                        <div class="box">
+                                            <div class="piechart dt-mb-2" data-dt-color="#0f7173" data-value=".{{ porcentaje }}">
+                                                <span>{{ porcentaje }}</span>
+                                            </div>
+                                            <h6 class="dt-mb-0">{{ titulo }}</h6>
+                                        </div>
+                                    </div>
+                                </div>
+                                {{ /habilidades_grafico }}
+                            </div>
+                        </div>
+                        {{ /if }}
+                        <div class="dt_image_box">
+                            <div class="shape parallax-scene parallax-scene-1">
+                                <div
+                                    data-depth="0.40"
+                                    class="shape-1"
+                                    style="background-image: url('/images/shapes/shape_2.svg')"
+                                ></div>
+                                <div
+                                    data-depth="0.50"
+                                    class="shape-2"
+                                    style="background-image: url('/images/shapes/shape_2.svg')"
+                                ></div>
+                            </div>
+                            <figure class="image image-1">
+                                {{ if imagen_perfil }}
+                                {{ imagen_perfil }}
+                                <img src="{{ url }}" alt="{{ nombre or 'Alfredo Sumi Arapa' }}" />
+                                {{ /imagen_perfil }}
+                                {{ else }}
+                                <img src="/assets/uploads/sumi.png" alt="{{ nombre or 'Alfredo Sumi Arapa' }}" />
+                                {{ /if }}
+                            </figure>
+                            {{ if video_url }}
+                            <div
+                                class="video-inner"
+                                {{ if video_thumbnail }}
+                                {{ video_thumbnail }}
+                                style="background-image: url('{{ url }}')"
+                                {{ /video_thumbnail }}
+                                {{ else }}
+                                style="background-image: url('/assets/resource/about-2.jpg')"
+                                {{ /if }}
+                            >
+                                <div class="video-btn">
+                                    <a
+                                        href="{{ video_url }}"
+                                        class="dt_lightbox_img dt-btn-play"
+                                        data-caption=""
+                                    >
+                                        <i class="fa fa-play" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            {{ /if }}
+                        </div>
+                    </div>
+                </div>
+                <div class="dt-col-lg-6 dt-col-md-12 dt-col-sm-12 dt_content_column">
+                    <div class="dt_content_block">
+                        <div class="dt_content_box">
+                            <div class="dt_siteheading">
+                                <span class="subtitle">{{ subtitulo or 'Mi perfil' }}</span>
+                                <h2 class="title">
+                                    {{ nombre or 'Alfredo Sumi Arapa' }}
+                                    {{ if palabras_rotativas }}
+                                    <span class="dt_heading dt_heading_9">
+                                        <span class="dt_heading_inner">
+                                            {{ palabras_rotativas }}
+                                            <b {{ if first }}class="is_on"{{ /if }}>{{ value }}</b>
+                                            {{ /palabras_rotativas }}
+                                        </span>
+                                    </span>
+                                    {{ /if }}
+                                </h2>
+                                {{ if descripcion }}
+                                <div class="text dt-mt-4 wow fadeInUp" data-wow-duration="1500ms">
+                                    <p class="text">{{ descripcion }}</p>
+                                </div>
+                                {{ /if }}
+                            </div>
+                            {{ if puntos_clave }}
+                            <ul
+                                class="dt_list_style dt_list_style--one dt-mt-4 wow fadeInUp"
+                                data-wow-duration="1500ms"
+                            >
+                                {{ puntos_clave }}
+                                <li>{{ value }}</li>
+                                {{ /puntos_clave }}
+                            </ul>
+                            {{ /if }}
+                            {{ if boton_texto }}
+                            <div class="btn-box dt-mt-5 wow fadeInUp" data-wow-duration="1500ms">
+                                <a href="{{ boton_enlace or '#dt_about' }}" class="dt-btn dt-btn-primary"
+                                    ><span class="dt-btn-text" data-text="{{ boton_texto }}"
+                                        >{{ boton_texto }}</span
+                                    ></a
+                                >
+                            </div>
+                            {{ /if }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

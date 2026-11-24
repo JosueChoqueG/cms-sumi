@@ -1,0 +1,55 @@
+<section id="dt_history" class="dt_history dt_history--one front-timeline">
+    <div class="dt-container">
+        <div class="dt-container-inner dt-py-default">
+            <div class="dt-row">
+                <div class="dt-col-xl-7 dt-col-lg-8 dt-col-md-9 dt-col-12 dt-mx-auto dt-mb-6">
+                    <div class="dt_siteheading dt-text-center">
+                        <span class="subtitle">{{ subtitulo or 'Trayectoria Académica' }}</span>
+                        <h2 class="title">
+                            {{ titulo_principal or 'Obras y' }}
+                            {{ if palabras_rotativas }}
+                            <span class="dt_heading dt_heading_9"
+                                ><span class="dt_heading_inner"
+                                    >{{ palabras_rotativas }}<b {{ if first }}class="is_on"{{ /if }}>{{ value }}</b> {{ /palabras_rotativas }}</span
+                                ></span
+                            >
+                            {{ /if }}
+                        </h2>
+                        {{ if descripcion }}
+                        <div class="text dt-mt-4 wow fadeInUp" data-wow-duration="1500ms">
+                            <p>
+                                {{ descripcion }}
+                            </p>
+                        </div>
+                        {{ /if }}
+                    </div>
+                </div>
+            </div>
+            <div class="dt-row tl-wrap">
+                <div class="dt-col-lg-11 dt-col-md-11 dt-col-12 dt-mx-md-auto">
+                    <div class="history_timeline">
+                        {{ (hitos_seleccionados or { collection:trayectoria }) }}
+                        <div class="history_item wow fadeInUp animated" data-wow-delay="{{ delay or '0ms' }}" data-wow-duration="1500ms">
+                            <div
+                                class="history_thumb"
+                                {{ if imagen }}
+                                {{ imagen }}
+                                style="background-image: url('{{ url }}')"
+                                {{ /imagen }}
+                                {{ /if }}
+                            ></div>
+                            <div class="history_content">
+                                <span class="history_year">{{ etiqueta_ano }}</span>
+                                <h5 class="title">
+                                    {{ title }}
+                                </h5>
+                            </div>
+                            <div class="number_box"><span>{{ numero }}</span></div>
+                        </div>
+                        {{ /(hitos_seleccionados or { collection:trayectoria }) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

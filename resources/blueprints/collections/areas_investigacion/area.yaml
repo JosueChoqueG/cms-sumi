@@ -1,0 +1,44 @@
+title: 'Área de Investigación'
+tabs:
+  main:
+    display: Contenido
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: 'Título del Proyecto / Área'
+              required: true
+              validate:
+                - required
+              width: 60
+          -
+            handle: icono
+            field:
+              type: text
+              display: 'Ícono FontAwesome'
+              placeholder: 'fas fa-university'
+              width: 40
+          -
+            handle: enlace
+            field:
+              type: text
+              display: 'Enlace'
+              default: '#dt_about'
+              width: 60
+          -
+            handle: delay
+            field:
+              type: text
+              display: 'Retraso Animación'
+              placeholder: '0ms'
+              width: 40
+          -
+            handle: descripcion
+            field:
+              type: textarea
+              display: 'Descripción'
+              rows: 3
+              width: 100

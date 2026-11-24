@@ -1,0 +1,292 @@
+title: 'Configuración General'
+tabs:
+  general:
+    display: 'General y SEO'
+    sections:
+      -
+        fields:
+          -
+            handle: site_title
+            field:
+              type: text
+              display: 'Título del Sitio'
+              instructions: 'El título principal para la pestaña del navegador y buscadores.'
+              width: 50
+              validate:
+                - required
+          -
+            handle: site_tagline
+            field:
+              type: text
+              display: 'Subtítulo / Lema'
+              instructions: 'Lema que describe al autor o sitio web.'
+              width: 50
+          -
+            handle: meta_description
+            field:
+              type: textarea
+              display: 'Descripción Meta (SEO)'
+              instructions: 'Descripción para motores de búsqueda y redes sociales.'
+              rows: 3
+              width: 100
+          -
+            handle: logo
+            field:
+              type: assets
+              container: assets
+              max_items: 1
+              display: 'Logo Principal'
+              instructions: 'Logo que aparece en la barra de navegación.'
+              width: 50
+          -
+            handle: favicon
+            field:
+              type: assets
+              container: assets
+              max_items: 1
+              display: 'Ícono / Favicon'
+              instructions: 'Ícono mostrado en la pestaña del navegador.'
+              width: 50
+  encabezado:
+    display: 'Encabezado (Header)'
+    sections:
+      -
+        fields:
+          -
+            handle: contact_email
+            field:
+              type: text
+              display: 'Correo de Contacto'
+              instructions: 'Correo visible en la barra superior.'
+              width: 50
+          -
+            handle: social_title
+            field:
+              type: text
+              display: 'Texto Redes Sociales'
+              default: 'Síguenos en:'
+              width: 50
+          -
+            handle: social_links
+            field:
+              type: grid
+              display: 'Redes Sociales'
+              instructions: 'Enlaces a redes sociales con íconos de FontAwesome (ej: fab fa-facebook-f).'
+              mode: stacked
+              reorderable: true
+              add_row: 'Añadir Red Social'
+              fields:
+                -
+                  handle: plataforma
+                  field:
+                    type: text
+                    display: Plataforma
+                    width: 30
+                -
+                  handle: icono
+                  field:
+                    type: text
+                    display: 'Clase de Ícono FontAwesome'
+                    placeholder: 'fab fa-facebook-f'
+                    width: 30
+                -
+                  handle: url
+                  field:
+                    type: text
+                    display: 'Enlace (URL)'
+                    width: 40
+          -
+            handle: main_nav
+            field:
+              type: grid
+              display: 'Menú de Navegación'
+              instructions: 'Elementos del menú principal superior.'
+              mode: stacked
+              reorderable: true
+              add_row: 'Añadir Enlace al Menú'
+              fields:
+                -
+                  handle: titulo
+                  field:
+                    type: text
+                    display: 'Título del Enlace'
+                    width: 40
+                -
+                  handle: url
+                  field:
+                    type: text
+                    display: 'Enlace / Ancla (ej: #dt_about)'
+                    width: 60
+  pie:
+    display: 'Pie de Página (Footer)'
+    sections:
+      -
+        display: 'Boletín / Newsletter'
+        fields:
+          -
+            handle: newsletter_subtitle
+            field:
+              type: text
+              display: 'Subtítulo del Boletín'
+              width: 50
+          -
+            handle: newsletter_button_text
+            field:
+              type: text
+              display: 'Texto del Botón'
+              default: 'Suscribirse'
+              width: 50
+          -
+            handle: newsletter_title
+            field:
+              type: text
+              display: 'Título del Boletín'
+              width: 100
+          -
+            handle: newsletter_text
+            field:
+              type: textarea
+              display: 'Descripción del Boletín'
+              rows: 2
+              width: 100
+      -
+        display: 'Biografía del Pie'
+        fields:
+          -
+            handle: footer_bio_title
+            field:
+              type: text
+              display: 'Nombre / Título'
+              width: 50
+          -
+            handle: footer_bio_role
+            field:
+              type: text
+              display: 'Rol / Especialidad'
+              width: 50
+          -
+            handle: footer_bio_description
+            field:
+              type: textarea
+              display: 'Breve Biografía'
+              rows: 3
+              width: 100
+          -
+            handle: footer_bio_button_text
+            field:
+              type: text
+              display: 'Texto del Botón'
+              width: 50
+          -
+            handle: footer_bio_button_url
+            field:
+              type: text
+              display: 'Enlace del Botón'
+              width: 50
+      -
+        display: 'Enlaces Rápidos'
+        fields:
+          -
+            handle: footer_links_title
+            field:
+              type: text
+              display: 'Título de la Columna'
+              default: 'Enlaces Rápidos'
+              width: 100
+          -
+            handle: footer_links
+            field:
+              type: grid
+              display: 'Lista de Enlaces'
+              mode: stacked
+              reorderable: true
+              add_row: 'Añadir Enlace'
+              fields:
+                -
+                  handle: titulo
+                  field:
+                    type: text
+                    display: Título
+                    width: 40
+                -
+                  handle: url
+                  field:
+                    type: text
+                    display: 'Enlace (URL o Ancla)'
+                    width: 60
+      -
+        display: 'Formación Académica'
+        fields:
+          -
+            handle: footer_academic_title
+            field:
+              type: text
+              display: 'Título de Formación'
+              default: 'Formación Académica'
+              width: 50
+          -
+            handle: footer_contact_button_text
+            field:
+              type: text
+              display: 'Texto Botón Contacto'
+              default: 'Contactar'
+              width: 25
+          -
+            handle: footer_contact_button_url
+            field:
+              type: text
+              display: 'Enlace Botón Contacto'
+              default: '#mc4wp-form-1'
+              width: 25
+          -
+            handle: footer_academic_items
+            field:
+              type: grid
+              display: 'Horarios / Hitos'
+              mode: stacked
+              reorderable: true
+              add_row: 'Añadir Hito'
+              fields:
+                -
+                  handle: institucion
+                  field:
+                    type: text
+                    display: Institución
+                    width: 50
+                -
+                  handle: detalle
+                  field:
+                    type: text
+                    display: 'Detalle / Cargo'
+                    width: 50
+      -
+        display: 'Derechos de Autor (Copyright)'
+        fields:
+          -
+            handle: copyright_text
+            field:
+              type: text
+              display: 'Texto Copyright'
+              instructions: 'Usa {year} para insertar el año actual dinámicamente.'
+              width: 100
+          -
+            handle: footer_bottom_links
+            field:
+              type: grid
+              display: 'Enlaces Inferiores'
+              mode: stacked
+              reorderable: true
+              add_row: 'Añadir Enlace'
+              fields:
+                -
+                  handle: titulo
+                  field:
+                    type: text
+                    display: Título
+                    width: 40
+                -
+                  handle: url
+                  field:
+                    type: text
+                    display: Enlace
+                    width: 60

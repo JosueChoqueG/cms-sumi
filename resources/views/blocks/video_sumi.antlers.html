@@ -1,0 +1,51 @@
+<section id="dt_cta" class="dt_cta dt_cta--one dt-py-default front-cta">
+    <div
+        class="bg__ayer parallax_none parallax-bg"
+        data-parallax='{"y": 100}'
+        {{ if imagen_fondo }}
+        {{ imagen_fondo }}
+        style="background-image: url('{{ url }}')"
+        {{ /imagen_fondo }}
+        {{ else }}
+        style="background-image: url('/images/cta_bg.jpg')"
+        {{ /if }}
+    ></div>
+    <div class="pattern-layer">
+        <div class="pattern-1" style="background-image: url('/images/shape_7.svg')"></div>
+        <div class="pattern-2" style="background-image: url('/images/shape_8.svg')"></div>
+    </div>
+    <div class="dt-container">
+        <div class="dt-row dt-g-md-0 dt-g-5">
+            <div class="dt-col-lg-8 dt-col-md-8 dt-col-12 dt-text-md-left dt-text-left dt-my-md-auto">
+                <div class="dt_cta_content">
+                    <h2 class="dt_cta_title dt-mb-2">
+                        {{ titulo }}
+                    </h2>
+                    {{ if descripcion }}
+                    <p class="dt-mb-0">
+                        {{ descripcion }}
+                    </p>
+                    {{ /if }}
+                    {{ if video_url }}
+                    <div class="dt_cta_btn dt-mt-4">
+                        <a href="{{ video_url }}" class="dt-btn dt-btn-white dt_lightbox_img"
+                            ><span class="dt-btn-text" data-text="{{ boton_texto or 'Ver Video' }}">{{ boton_texto or 'Ver Video' }}</span></a
+                        >
+                    </div>
+                    {{ /if }}
+                </div>
+            </div>
+            {{ if video_url }}
+            <div
+                class="dt-col-lg-4 dt-col-md-4 dt-col-12 dt-text-md-right dt-text-left dt-my-md-auto dt-mt-md-auto dt-mt-6"
+            >
+                <div class="dt_cta_video">
+                    <a href="{{ video_url }}" class="dt_lightbox_img dt-btn-play" data-caption=""
+                        ><i class="fas fa-play" aria-hidden="true"></i
+                    ></a>
+                </div>
+            </div>
+            {{ /if }}
+        </div>
+    </div>
+</section>

@@ -1,0 +1,60 @@
+<section id="dt_teams" class="dt_teams dt_teams--one front-team">
+    <div class="dt-container">
+        <div class="dt-container-inner dt-py-default">
+            <div class="section-line">
+                <div class="line line-1"></div>
+                <div class="line line-2"></div>
+                <div class="line line-3"></div>
+            </div>
+            <div class="dt-row">
+                <div class="dt-col-xl-7 dt-col-lg-8 dt-col-md-9 dt-col-12 dt-mx-auto dt-mb-6">
+                    <div class="dt_siteheading dt-text-center">
+                        <span class="subtitle">{{ subtitulo or 'Colegas Académicos' }}</span>
+                        <h2 class="title">
+                            {{ titulo_principal or 'Red de' }}
+                            {{ if palabras_rotativas }}
+                            <span class="dt_heading dt_heading_9"
+                                ><span class="dt_heading_inner"
+                                    >{{ palabras_rotativas }}<b {{ if first }}class="is_on"{{ /if }}>{{ value }}</b> {{ /palabras_rotativas }}</span
+                                ></span
+                            >
+                            {{ /if }}
+                        </h2>
+                        {{ if descripcion }}
+                        <div class="text dt-mt-4 wow fadeInUp" data-wow-duration="1500ms">
+                            <p>
+                                {{ descripcion }}
+                            </p>
+                        </div>
+                        {{ /if }}
+                    </div>
+                </div>
+            </div>
+            <div class="dt-row dt-g-4 dt_teams_row">
+                {{ (colegas_seleccionados or { collection:colegas }) }}
+                <div class="dt-col-lg-3 dt-col-sm-6 dt-col-12">
+                    <div class="dt_teams_block wow fadeInUp animated" data-wow-delay="{{ delay or '0ms' }}" data-wow-duration="1500ms">
+                        <div class="dt_teams_inner">
+                            <div class="dt_teams_thumb">
+                                <figure class="image">
+                                    {{ if imagen }}
+                                    {{ imagen }}
+                                    <img src="{{ url }}" alt="{{ title }}" />
+                                    {{ /imagen }}
+                                    {{ else }}
+                                    <img src="/images/team/team-1.jpg" alt="{{ title }}" />
+                                    {{ /if }}
+                                </figure>
+                            </div>
+                            <div class="dt_teams_content">
+                                <h5 class="title"><a href="{{ enlace or 'javascript:void(0);' }}">{{ title }}</a></h5>
+                                <div class="designation">{{ cargo }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{ /(colegas_seleccionados or { collection:colegas }) }}
+            </div>
+        </div>
+    </div>
+</section>

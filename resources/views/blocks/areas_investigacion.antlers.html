@@ -1,0 +1,71 @@
+<section id="dt_features_area" class="dt_features_area dt_features--one">
+    <div
+        class="dt_features dt-py-default front-features"
+        {{ if imagen_fondo }}
+        {{ imagen_fondo }}
+        style="background: url('{{ url }}') no-repeat center center/cover rgba(14, 20, 34, 0.95); background-blend-mode: overlay;"
+        {{ /imagen_fondo }}
+        {{ else }}
+        style="background: url('/images/banner-1.jpg') no-repeat center center/cover rgba(14, 20, 34, 0.95); background-blend-mode: overlay;"
+        {{ /if }}
+    >
+        <div class="pattern-layer parallax-scene parallax-scene-2">
+            <div data-depth="0.40" class="pattern-1"></div>
+            <div data-depth="0.50" class="pattern-2" style="background-image: url('/images/shape_1.svg')"></div>
+        </div>
+        <div class="dt-container">
+            <div class="dt-row dt-g-5 dt-mt-0">
+                <div class="dt-col-lg-5 dt-col-md-12 dt-col-sm-12 dt-my-md-auto dt-my-0 dt_content_column">
+                    <div class="dt_content_block">
+                        <div class="dt_content_box">
+                            <div class="dt_siteheading dt-mb-5">
+                                <span class="subtitle">{{ subtitulo or 'Áreas de Investigación' }}</span>
+                                <h2 class="title">
+                                    {{ titulo_principal or 'Descubra Mis' }}
+                                    {{ if palabras_rotativas }}
+                                    <span class="dt_heading dt_heading_9"
+                                        ><span class="dt_heading_inner"
+                                            >{{ palabras_rotativas }}<b {{ if first }}class="is_on"{{ /if }}>{{ value }}</b> {{ /palabras_rotativas }}</span
+                                        ></span
+                                    >
+                                    {{ /if }}
+                                </h2>
+                                {{ if descripcion }}
+                                <div class="text dt-mt-4 wow fadeInUp" data-wow-duration="1500ms">
+                                    <p>
+                                        {{ descripcion }}
+                                    </p>
+                                </div>
+                                {{ /if }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dt-col-lg-7 dt-col-md-12 dt-col-sm-12 dt-my-md-auto dt-my-0 dt_features_column">
+                    <div class="dt-row dt-g-5">
+                        {{ (areas_seleccionadas or { collection:areas_investigacion }) }}
+                        <div class="dt-col-lg-6 dt-col-md-6 dt-col-12">
+                            <div
+                                class="dt_item_inner wow slideInUp animated"
+                                data-wow-delay="{{ delay or '0ms' }}"
+                                data-wow-duration="1500ms"
+                            >
+                                <div class="dt_item_holder">
+                                    <div class="dt_item_icon">
+                                        <span class="dot1"></span><i class="{{ icono or 'fas fa-university' }}" aria-hidden="true"></i
+                                        ><span class="dot2"></span>
+                                    </div>
+                                    <h5 class="dt_item_title"><a href="{{ enlace or '#dt_about' }}">{{ title }}</a></h5>
+                                    <div class="dt_item_content">
+                                        {{ descripcion }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {{ /(areas_seleccionadas or { collection:areas_investigacion }) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

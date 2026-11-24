@@ -1,0 +1,47 @@
+<section id="dt_slider" class="dt_slider dt_slider--one dt_slider--kenburn style1">
+    <div class="dt_slider-carousel owl-theme owl-carousel owl-dots-none">
+        {{ (slides_seleccionados or { collection:slides }) }}
+        <div class="dt_slider-item">
+            {{ imagen }}
+            <img src="{{ url }}" alt="{{ titulo_linea_1 or title }}" />
+            {{ /imagen }}
+            <div class="dt_slider-wrapper">
+                <div class="dt_slider-inner">
+                    <div class="dt_slider-innercell">
+                        <div class="dt-container">
+                            <div class="dt-row dt-text-{{ alineacion or 'left' }}">
+                                <div class="dt-col-lg-12 dt-col-md-12 first dt-my-auto">
+                                    <div class="dt_slider-content">
+                                        {{ if badge || subtitulo }}
+                                        <h5 class="subtitle">
+                                            {{ if badge }}<span class="text-primary">{{ badge }}</span>{{ /if }}
+                                            {{ subtitulo }}
+                                        </h5>
+                                        {{ /if }}
+                                        <h2 class="title">
+                                            {{ if titulo_linea_1 }}<span class="dt_slider-animate">{{ titulo_linea_1 }}</span>{{ /if }}
+                                            {{ if titulo_linea_2 }}<span class="dt_slider-animate">{{ titulo_linea_2 }}</span>{{ /if }}
+                                        </h2>
+                                        {{ if texto }}
+                                        <p class="text">{{ texto }}</p>
+                                        {{ /if }}
+                                        {{ if botones }}
+                                        <div class="dt_btn-group">
+                                            {{ botones }}
+                                            <a href="{{ enlace }}" class="dt-btn dt-btn-{{ estilo or 'primary' }}">
+                                                <span class="dt-btn-text" data-text="{{ texto }}">{{ texto }}</span>
+                                            </a>
+                                            {{ /botones }}
+                                        </div>
+                                        {{ /if }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{ /(slides_seleccionados or { collection:slides }) }}
+    </div>
+</section>

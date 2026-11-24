@@ -7,4 +7,14 @@ preferences:
   collections:
     pages:
       view: tree
+    slides:
+      view: list
+    especialidades:
+      view: list
+    publicaciones:
+      view: list
+    colegas:
+      view: list
+    trayectoria:
+      view: list
   color_mode: dark

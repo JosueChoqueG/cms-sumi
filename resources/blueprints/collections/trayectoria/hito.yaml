@@ -1,0 +1,45 @@
+title: Hito
+tabs:
+  main:
+    display: Contenido
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: 'Título o Resumen del Hito'
+              required: true
+              validate:
+                - required
+              width: 60
+          -
+            handle: numero
+            field:
+              type: text
+              display: 'Número'
+              placeholder: '01'
+              width: 20
+          -
+            handle: delay
+            field:
+              type: text
+              display: 'Retraso Animación'
+              placeholder: '0ms'
+              width: 20
+          -
+            handle: etiqueta_ano
+            field:
+              type: text
+              display: 'Etiqueta, Año o Período'
+              placeholder: 'Publicación Reciente, Ensayo Cultural...'
+              width: 50
+          -
+            handle: imagen
+            field:
+              type: assets
+              container: assets
+              max_items: 1
+              display: 'Imagen de Portada'
+              width: 50

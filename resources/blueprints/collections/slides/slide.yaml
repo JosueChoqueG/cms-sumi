@@ -1,0 +1,106 @@
+title: Diapositiva
+tabs:
+  main:
+    display: Contenido
+    sections:
+      -
+        display: 'Información Principal'
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: 'Nombre de la Diapositiva (Control Panel)'
+              required: true
+              validate:
+                - required
+              width: 50
+          -
+            handle: badge
+            field:
+              type: text
+              display: 'Etiqueta Destacada (Badge)'
+              placeholder: 'Ej: ¡Bienvenido!, Investigación...'
+              width: 25
+          -
+            handle: alineacion
+            field:
+              type: select
+              display: 'Alineación de Texto'
+              default: left
+              width: 25
+              options:
+                left: Izquierda
+                center: Centro
+                right: Derecha
+          -
+            handle: titulo_linea_1
+            field:
+              type: text
+              display: 'Título Animado - Línea 1'
+              placeholder: 'Ej: Alfredo Sumi Arapa'
+              width: 50
+          -
+            handle: titulo_linea_2
+            field:
+              type: text
+              display: 'Título Animado - Línea 2'
+              placeholder: 'Ej: Filósofo Peruano.'
+              width: 50
+          -
+            handle: subtitulo
+            field:
+              type: text
+              display: 'Subtítulo / Tema'
+              placeholder: 'Ej: Filosofía, Cultura y Pensamiento Andino'
+              width: 100
+          -
+            handle: texto
+            field:
+              type: textarea
+              display: 'Descripción'
+              rows: 3
+              width: 100
+          -
+            handle: imagen
+            field:
+              type: assets
+              container: assets
+              max_items: 1
+              display: 'Imagen de Fondo'
+              width: 100
+      -
+        display: 'Botones de Acción'
+        fields:
+          -
+            handle: botones
+            field:
+              type: grid
+              display: 'Botones'
+              mode: stacked
+              reorderable: true
+              add_row: 'Añadir Botón'
+              fields:
+                -
+                  handle: texto
+                  field:
+                    type: text
+                    display: 'Texto del Botón'
+                    width: 40
+                -
+                  handle: enlace
+                  field:
+                    type: text
+                    display: 'Enlace (URL o Ancla)'
+                    placeholder: '#dt_about'
+                    width: 40
+                -
+                  handle: estilo
+                  field:
+                    type: select
+                    display: 'Estilo'
+                    default: primary
+                    width: 20
+                    options:
+                      primary: Primario (Verde)
+                      white: Blanco

@@ -1,0 +1,59 @@
+title: Especialidad
+tabs:
+  main:
+    display: Contenido
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: 'Título de la Especialidad'
+              required: true
+              validate:
+                - required
+              width: 50
+          -
+            handle: numero
+            field:
+              type: text
+              display: 'Número'
+              placeholder: '01'
+              width: 15
+          -
+            handle: icono
+            field:
+              type: text
+              display: 'Ícono FontAwesome'
+              placeholder: 'fas fa-brain'
+              width: 35
+          -
+            handle: enlace
+            field:
+              type: text
+              display: 'Enlace'
+              default: '#dt_about'
+              width: 50
+          -
+            handle: delay
+            field:
+              type: text
+              display: 'Retraso de Animación'
+              placeholder: '0ms'
+              width: 50
+          -
+            handle: descripcion
+            field:
+              type: textarea
+              display: 'Descripción'
+              rows: 3
+              width: 100
+          -
+            handle: imagen_fondo
+            field:
+              type: assets
+              container: assets
+              max_items: 1
+              display: 'Imagen de Fondo'
+              width: 100

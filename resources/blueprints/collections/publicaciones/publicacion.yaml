@@ -1,0 +1,85 @@
+title: Publicación
+tabs:
+  main:
+    display: Contenido
+    sections:
+      -
+        display: 'Detalles del Libro'
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: 'Título del Libro'
+              required: true
+              validate:
+                - required
+              width: 60
+          -
+            handle: categoria
+            field:
+              type: text
+              display: 'Categoría (Reverso)'
+              placeholder: 'Ensayo Filosófico'
+              width: 20
+          -
+            handle: fecha_o_etiqueta
+            field:
+              type: text
+              display: 'Etiqueta / Fecha'
+              placeholder: 'Publicación Reciente'
+              width: 20
+          -
+            handle: resumen
+            field:
+              type: textarea
+              display: 'Sinopsis / Resumen'
+              rows: 3
+              width: 100
+          -
+            handle: imagen
+            field:
+              type: assets
+              container: assets
+              max_items: 1
+              display: 'Portada del Libro'
+              width: 50
+          -
+            handle: enlace
+            field:
+              type: text
+              display: 'Enlace'
+              default: '#dt_posts'
+              width: 30
+          -
+            handle: boton_texto
+            field:
+              type: text
+              display: 'Texto del Botón'
+              default: 'Leer Más'
+              width: 20
+      -
+        display: 'Información del Autor'
+        fields:
+          -
+            handle: autor_nombre
+            field:
+              type: text
+              display: 'Nombre del Autor'
+              default: 'Alfredo Sumi Arapa'
+              width: 50
+          -
+            handle: autor_avatar
+            field:
+              type: assets
+              container: assets
+              max_items: 1
+              display: 'Avatar del Autor'
+              width: 50
+          -
+            handle: delay
+            field:
+              type: text
+              display: 'Retraso de Animación'
+              default: '100ms'
+              width: 50

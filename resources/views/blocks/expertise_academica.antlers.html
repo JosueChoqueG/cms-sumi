@@ -1,0 +1,109 @@
+<section id="dt_skills" class="dt_skills dt_skills--one front-skill">
+   <div class="dt-container">
+      <div class="dt-container-inner dt-py-default">
+         <div class="section-line">
+            <div class="line line-1"></div>
+            <div class="line line-2"></div>
+            <div class="line line-3"></div>
+         </div>
+         <div class="dt-row dt-g-5">
+            <div class="dt-col-lg-6 dt-col-md-12 dt-col-sm-12 dt_image_column">
+               <div class="dt_image_block dt_image_block--three">
+                  <div class="dt_image_box">
+                     <div class="shape parallax-scene parallax-scene-4">
+                        <div
+                           data-depth="0.40"
+                           class="shape-1"
+                           style="background-image: url('/images/shape_2.svg')">
+					   	</div>
+                        <div
+                           data-depth="0.50"
+                           class="shape-2"
+                           style="background-image: url('/images/shape_2.svg')">
+					   	</div>
+                     </div>
+                     <figure class="image image-1">
+                        {{ if imagen_1 }}
+                        {{ imagen_1 }}
+                        <img src="{{ url }}" alt="" />
+                        {{ /imagen_1 }}
+                        {{ else }}
+                        <img src="/images/skills-1.jpg" alt="" />
+                        {{ /if }}
+                     </figure>
+                     <figure class="image image-2">
+                        {{ if imagen_2 }}
+                        {{ imagen_2 }}
+                        <img src="{{ url }}" alt="" />
+                        {{ /imagen_2 }}
+                        {{ else }}
+                        <img src="/images/skills-2.jpg" alt="" />
+                        {{ /if }}
+                     </figure>
+                     {{ if imagen_texto }}
+                     <div class="dt_image_text">
+                        <h5 class="dt_image_title">
+                           {{ imagen_texto }}
+                        </h5>
+                     </div>
+                     {{ /if }}
+                  </div>
+               </div>
+            </div>
+            <div
+               class="dt-col-lg-6 dt-col-md-12 dt-col-sm-12 dt_content_column"
+            >
+               <div class="dt_content_block">
+                  <div class="dt_content_box">
+                     <div class="dt_siteheading dt-mb-5">
+                        <span class="subtitle">{{ subtitulo or 'Expertise Académica' }}</span>
+                        <h2 class="title">
+                           {{ titulo_principal or 'Investigación y' }}
+                           {{ if palabras_rotativas }}
+                           <span class="dt_heading dt_heading_9"
+                              ><span class="dt_heading_inner"
+                                 >{{ palabras_rotativas }}
+                                 <b {{ if first }}class="is_on"{{ /if }}>{{ value }}</b>
+                                 {{ /palabras_rotativas }}</span
+                              ></span
+                           >
+                           {{ /if }}
+                        </h2>
+                        {{ if descripcion }}
+                        <div
+                           class="text dt-mt-4 wow fadeInUp"
+                           data-wow-duration="1500ms"
+                        >
+                           <p>
+                              {{ descripcion }}
+                           </p>
+                        </div>
+                        {{ /if }}
+                     </div>
+                     {{ if barras_progreso }}
+                     <div
+                        class="dt_progress_inner wow fadeInUp"
+                        data-wow-duration="1500ms">
+                        {{ barras_progreso }}
+                        <div class="dt_progress_item">
+                           <h6 class="dt_progress_title">
+                              {{ titulo }}
+                           </h6>
+                           <div class="dt_bar">
+                              <div
+                                 class="dt_bar_inner"
+                                 data-percent="{{ porcentaje }}%"
+                              ></div>
+                              <div class="dt_counter_text">{{ porcentaje }}%</div>
+                           </div>
+                        </div>
+                        {{ /barras_progreso }}
+                     </div>
+                     {{ /if }}
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</section>
